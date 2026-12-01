@@ -26,8 +26,8 @@ docker run --rm tcc-poc                                   # testes
 docker run --rm tcc-poc python executar.py --mostrar-grade
 ```
 
-Opções do executor: `--semente`, `--max-passos` e
-o caminho de outro arquivo de instâncias.
+Opções do executor: `--semente` e `--max-passos`. As instâncias são lidas sempre de
+`instancias/radcliffe.csv`.
 
 ## Instâncias
 
@@ -36,11 +36,11 @@ Radcliffe (Kaggle, licença CC0). A nota de dificuldade (0 a 8,5) é calculada
 pela fonte com um resolvedor automático, e as faixas seguem Secrieru et al.
 (2025): 0-1, 1,1-2, 2,1-3, 3,1-4, 4,1-5 e 5,1-9.
 
-1. Baixe o CSV do Kaggle para a pasta `dados/` (fora do Git).
+1. Baixe o CSV do Kaggle para a pasta `dados/`, com o nome `sudoku-3m.csv` (fora do Git).
 2. Sorteie as instâncias com semente fixa:
 
 ```powershell
-python preparar_instancias.py dados/sudoku-3m.csv --por-faixa 100 --semente 42
+python preparar_instancias.py --por-faixa 100 --semente 42
 python executar.py            # resumo por faixa
 python executar.py --detalhe  # uma linha por instância
 ```
