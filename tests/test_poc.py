@@ -19,17 +19,20 @@ class TestTabuleiro(unittest.TestCase):
             Tabuleiro.de_texto("11" + "0" * 79)
 
     def test_aceita_so_81_digitos_com_zero_para_vazio(self):
+        com_pontos = FACIL.replace("0", ".")
+        curto = FACIL[:80]
         with self.assertRaises(ValueError):
-            Tabuleiro.de_texto(FACIL.replace("0", "."))
+            Tabuleiro.de_texto(com_pontos)
         with self.assertRaises(ValueError):
-            Tabuleiro.de_texto(FACIL[:80])
+            Tabuleiro.de_texto(curto)
 
 
 class TestCorreio(unittest.TestCase):
     def test_recusa_envio_a_nao_vizinho(self):
         correio = Correio({1: frozenset({2}), 2: frozenset({1}), 3: frozenset()})
+        dominio = frozenset({1})
         with self.assertRaises(ValueError):
-            correio.enviar(1, 3, "dominio", frozenset({1}))
+            correio.enviar(1, 3, "dominio", dominio)
 
     def test_mensagem_so_chega_no_passo_seguinte(self):
         correio = Correio({1: frozenset({2}), 2: frozenset({1})})
