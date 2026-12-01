@@ -5,3 +5,6 @@ venv/
 .pytest_cache/
 resultados/
 dados/
+.coverage
+coverage.xml
+htmlcov/

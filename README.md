@@ -29,6 +29,19 @@ docker run --rm tcc-poc python executar.py --mostrar-grade
 Opções do executor: `--semente` e `--max-passos`. As instâncias são lidas sempre de
 `instancias/radcliffe.csv`.
 
+## Qualidade do código
+
+A cada *push* na `main`, a ação do GitHub em `.github/workflows/sonar.yml` executa os testes
+com o coverage.py e envia o código e o relatório de cobertura ao
+[SonarQube Cloud](https://sonarcloud.io/project/overview?id=manuvaladares_tcc-poc).
+Para medir a cobertura localmente:
+
+```powershell
+pip install coverage
+python -m coverage run -m unittest discover
+python -m coverage report
+```
+
 ## Instâncias
 
 As instâncias vêm do conjunto *3 million Sudoku puzzles with ratings*, de David
