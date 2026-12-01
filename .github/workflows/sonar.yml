@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install --only-binary :all: -r requirements.txt coverage==7.18.0
+        run: pip install --only-binary ":all:" -r requirements.txt coverage==7.18.0
 
       - name: Executar os testes com cobertura
         run: |
