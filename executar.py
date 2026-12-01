@@ -1,5 +1,7 @@
 """Executa o sistema multiagente nas instâncias e mostra as métricas.
 
+As instâncias são lidas sempre de instancias/radcliffe.csv.
+
 Uso:
     python executar.py                     # resumo por faixa de dificuldade
     python executar.py --detalhe           # uma linha por instância
@@ -16,11 +18,12 @@ from statistics import mean
 from sudoku_mas.instancias import carregar
 from sudoku_mas.modelo import ModeloSudoku
 
+ARQUIVO_INSTANCIAS = "instancias/radcliffe.csv"
+
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("arquivo", nargs="?", default="instancias/radcliffe.csv")
     parser.add_argument("--semente", type=int, default=42)
     parser.add_argument("--max-passos", type=int, default=500)
     parser.add_argument("--detalhe", action="store_true")
@@ -31,7 +34,7 @@ def main() -> None:
     if args.detalhe:
         print(f"{'instância':<16}{'faixa':<8}{'nota':>5}{'pistas':>7}{'resultado':>13}{'passos':>7}"
               f"{'resolvidas':>11}{'mensagens':>10}{'verificações':>13}{'tempo (s)':>10}")
-    for instancia in carregar(args.arquivo):
+    for instancia in carregar(ARQUIVO_INSTANCIAS):
         modelo = ModeloSudoku(instancia.tabuleiro, seed=args.semente, max_passos=args.max_passos)
         inicio = time.perf_counter()
         motivo = modelo.executar()
